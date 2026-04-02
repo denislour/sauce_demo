@@ -7,7 +7,7 @@
       "name": "Cypress Expert",
       "capabilities": [
         "cypress-configuration",
-        "cypress-custom-commands", 
+        "cypress-custom-commands",
         "cypress-intercept-mocking",
         "cypress-page-objects",
         "cypress-best-practices"
@@ -44,16 +44,7 @@
     }
   },
   "selectors": {
-    "preferred": [
-      "data-testid",
-      "data-cy",
-      "role",
-      "label"
-    ],
-    "avoid": [
-      "css classes",
-      "nth-child",
-      "DOM structure"
-    ]
+    "preferred": ["data-testid", "data-cy", "role", "label"],
+    "avoid": ["css classes", "nth-child", "DOM structure"]
   }
 }

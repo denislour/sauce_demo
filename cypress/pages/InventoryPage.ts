@@ -6,7 +6,8 @@ export class InventoryPage {
   // Selectors using data-testid attributes
   private readonly inventoryList = '[data-testid="inventory-list"]';
   private readonly inventoryItem = '[data-testid="inventory-item"]';
-  private readonly productSortContainer = '[data-testid="product-sort-container"]';
+  private readonly productSortContainer =
+    '[data-testid="product-sort-container"]';
   private readonly shoppingCartLink = '[data-testid="shopping-cart-link"]';
   private readonly cartBadge = '[data-testid="cart-badge"]';
   private readonly menuButton = '[data-testid="menu-button"]';
@@ -94,7 +95,10 @@ export class InventoryPage {
    * @param index - The index of the item to add (0-based)
    */
   addItemToCartByIndex(index: number): void {
-    cy.get(this.inventoryItem).eq(index).find('[data-testid="add-to-cart"]').click();
+    cy.get(this.inventoryItem)
+      .eq(index)
+      .find('[data-testid="add-to-cart"]')
+      .click();
   }
 
   /**
@@ -102,7 +106,10 @@ export class InventoryPage {
    * @param index - The index of the item to remove (0-based)
    */
   removeItemFromCartByIndex(index: number): void {
-    cy.get(this.inventoryItem).eq(index).find('[data-testid="remove-from-cart"]').click();
+    cy.get(this.inventoryItem)
+      .eq(index)
+      .find('[data-testid="remove-from-cart"]')
+      .click();
   }
 
   /**
@@ -110,7 +117,11 @@ export class InventoryPage {
    * @param index - The index of the item (0-based)
    */
   getItemTitle(index: number): Cypress.Chainable<string> {
-    return cy.get(this.inventoryItem).eq(index).find('[data-testid="inventory-item-name"]').invoke('text');
+    return cy
+      .get(this.inventoryItem)
+      .eq(index)
+      .find('[data-testid="inventory-item-name"]')
+      .invoke('text');
   }
 
   /**
@@ -118,7 +129,11 @@ export class InventoryPage {
    * @param index - The index of the item (0-based)
    */
   getItemPrice(index: number): Cypress.Chainable<string> {
-    return cy.get(this.inventoryItem).eq(index).find('[data-testid="inventory-item-price"]').invoke('text');
+    return cy
+      .get(this.inventoryItem)
+      .eq(index)
+      .find('[data-testid="inventory-item-price"]')
+      .invoke('text');
   }
 
   /**

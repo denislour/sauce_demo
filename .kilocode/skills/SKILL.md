@@ -54,7 +54,9 @@ Cypress.Commands.add('login', (username: string, password: string) => {
 });
 
 // Custom assertion command
-Cypress.Commands.add('shouldContainText', { prevSubject: 'element' }, 
+Cypress.Commands.add(
+  'shouldContainText',
+  { prevSubject: 'element' },
   (subject, text) => {
     cy.wrap(subject).should('contain', text);
   }
@@ -111,31 +113,37 @@ cy.get('.error-message').should('contain', 'Server error');
 ### Selector Priority (Best to Worst)
 
 1. **`data-cy` attributes** (recommended)
+
    ```html
    <button data-cy="add-to-cart">Add to Cart</button>
    ```
+
    ```typescript
    cy.get('[data-cy="add-to-cart"]').click();
    ```
 
 2. **`data-testid` attributes**
+
    ```typescript
    cy.get('[data-testid="submit-button"]').click();
    ```
 
 3. **Semantic selectors** (button, input, form)
+
    ```typescript
    cy.get('button[type="submit"]').click();
    cy.get('form[action="/login"]').should('be.visible');
    ```
 
 4. **Text content**
+
    ```typescript
    cy.contains('Submit').click();
    cy.get('h1').contains('Dashboard');
    ```
 
 5. **CSS classes** (use with caution)
+
    ```typescript
    cy.get('.btn-primary').click();
    ```
@@ -234,7 +242,7 @@ const snapshot = await page.snapshot();
 
 // Analyze accessible names
 const buttons = snapshot.findAll({ role: 'button' });
-buttons.forEach(button => {
+buttons.forEach((button) => {
   console.log(`Button: ${button.name}`);
 });
 ```
@@ -254,11 +262,11 @@ await page.evaluate(() => {
 
 // Check console messages
 const consoleMessages = await page.consoleMessages();
-consoleMessages.forEach(msg => console.log(msg.text()));
+consoleMessages.forEach((msg) => console.log(msg.text()));
 
 // Network monitoring
 const requests = await page.networkRequests();
-requests.forEach(req => {
+requests.forEach((req) => {
   console.log(`${req.method} ${req.url}`);
 });
 ```
@@ -269,8 +277,18 @@ requests.forEach(req => {
 // Fill form fields
 await page.fillForm({
   fields: [
-    { name: 'Username', type: 'textbox', ref: 'user-name', value: 'standard_user' },
-    { name: 'Password', type: 'textbox', ref: 'password', value: 'secret_sauce' },
+    {
+      name: 'Username',
+      type: 'textbox',
+      ref: 'user-name',
+      value: 'standard_user',
+    },
+    {
+      name: 'Password',
+      type: 'textbox',
+      ref: 'password',
+      value: 'secret_sauce',
+    },
   ],
 });
 

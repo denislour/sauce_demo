@@ -6,19 +6,22 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "prepare": "husky"
+    "prepare": "husky",
+    "format": "prettier --write ."
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.59.1",
     "@typescript-eslint/eslint-plugin": "^8.58.0",
     "@typescript-eslint/parser": "^8.58.0",
     "cypress": "^15.13.0",
-    "eslint": "^10.1.0",
+    "eslint": "^9.0.0",
     "eslint-plugin-cypress": "^6.2.2",
     "husky": "^9.1.7",
+    "prettier": "^3.8.1",
     "typescript": "^6.0.2"
   }
 }

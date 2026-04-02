@@ -21,7 +21,9 @@ export class LoginPage {
    * @param username - The username to enter
    */
   enterUsername(username: string): void {
-    cy.get(this.usernameInput).clear().type(username);
+    cy.get(this.usernameInput).should('be.visible');
+    cy.get(this.usernameInput).clear();
+    cy.get(this.usernameInput).type(username);
   }
 
   /**
@@ -29,7 +31,9 @@ export class LoginPage {
    * @param password - The password to enter
    */
   enterPassword(password: string): void {
-    cy.get(this.passwordInput).clear().type(password);
+    cy.get(this.passwordInput).should('be.visible');
+    cy.get(this.passwordInput).clear();
+    cy.get(this.passwordInput).type(password);
   }
 
   /**

@@ -66,6 +66,7 @@ pnpm exec cypress open
 ## Test User Accounts
 
 The tests use test data from [`cypress/fixtures/users.json`](cypress/fixtures/users.json:1) which includes:
+
 - `standard_user` - Standard login
 - `locked_out_user` - Account locked after failed attempts
 - `problem_user` - Known issues with the account
