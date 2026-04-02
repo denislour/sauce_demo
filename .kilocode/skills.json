@@ -1,0 +1,59 @@
+{
+  "name": "SauceDemo Cypress Automation",
+  "version": "1.0.0",
+  "description": "E2E testing skills for SauceDemo using Cypress and Playwright MCP for element detection",
+  "experts": [
+    {
+      "name": "Cypress Expert",
+      "capabilities": [
+        "cypress-configuration",
+        "cypress-custom-commands", 
+        "cypress-intercept-mocking",
+        "cypress-page-objects",
+        "cypress-best-practices"
+      ]
+    },
+    {
+      "name": "Playwright MCP Expert",
+      "capabilities": [
+        "browser-automation",
+        "element-detection",
+        "visual-testing",
+        "accessibility-testing",
+        "parallel-testing"
+      ]
+    }
+  ],
+  "workflow": {
+    "beforeWritingTests": {
+      "step1": "Read and understand user stories thoroughly",
+      "step2": "Use Playwright MCP to automate browser and detect elements based on user story steps",
+      "step3": "Document discovered selectors and element attributes",
+      "step4": "Write Cypress tests using discovered selectors and patterns"
+    }
+  },
+  "patterns": {
+    "cypress": {
+      "config": "cypress.config.ts",
+      "commands": "cypress/support/commands.ts",
+      "pageObjects": "cypress/pages/"
+    },
+    "playwright": {
+      "screenshotDir": "playwright/screenshots/",
+      "tracesDir": "playwright/traces/"
+    }
+  },
+  "selectors": {
+    "preferred": [
+      "data-testid",
+      "data-cy",
+      "role",
+      "label"
+    ],
+    "avoid": [
+      "css classes",
+      "nth-child",
+      "DOM structure"
+    ]
+  }
+}
